@@ -1,0 +1,191 @@
+<!-- Sidebar Overlay (Mobile) -->
+<div class="sidebar-overlay" [class.active]="isOpen" (click)="close()"></div>
+
+<!-- Sidebar -->
+<aside class="app-sidebar bg-white/80 backdrop-blur-xl border-r border-dark-200/50" [class.open]="isOpen">
+  <!-- Header -->
+  <div class="sidebar-header border-b border-dark-200/50">
+    <a routerLink="/dashboard" class="sidebar-logo group">
+      <!-- Logo with Glow Effect -->
+      <div class="relative">
+        <div class="absolute -inset-1 bg-gradient-to-r from-primary-600 to-accent-600 rounded-xl blur opacity-40 group-hover:opacity-60 transition-opacity"></div>
+        <div class="logo-icon relative bg-gradient-to-br from-primary-600 to-accent-600 shadow-glow">
+          UE
+        </div>
+      </div>
+      <span class="logo-text bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">
+        Ubuntu-Edu
+      </span>
+    </a>
+    <button class="sidebar-close hover:bg-error-50 hover:text-error-600 transition-colors" (click)="close()" type="button">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M15 5L5 15M5 5l10 10"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sidebar-nav">
+    @for (group of navigation; track group.label) {
+      @if (hasPermission(group.permission)) {
+        <div class="nav-item" [class.has-submenu]="group.children">
+          @if (group.route && !group.children) {
+            <!-- Simple Nav Link -->
+            <a
+              [routerLink]="group.route"
+              routerLinkActive="active"
+              class="nav-link group"
+              (click)="close()"
+            >
+              <!-- Icon Container with Gradient on Hover -->
+              <span class="nav-icon-container">
+                <span class="nav-icon">{{ group.icon }}</span>
+              </span>
+              <span class="nav-text">{{ group.label }}</span>
+              @if (group.badge) {
+                <span class="nav-badge">{{ group.badge }}</span>
+              }
+              
+              <!-- Active Indicator -->
+              <span class="nav-active-indicator"></span>
+            </a>
+          } @else if (group.children) {
+            <!-- Nav Link with Submenu -->
+            <button
+              class="nav-link group"
+              [class.expanded]="isExpanded(group.label)"
+              (click)="toggleItem(group.label)"
+              type="button"
+            >
+              <span class="nav-icon-container">
+                <span class="nav-icon">{{ group.icon }}</span>
+              </span>
+              <span class="nav-text">{{ group.label }}</span>
+              <svg class="nav-arrow" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                <path fill-rule="evenodd" d="M5.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L9 4.414V13a1 1 0 11-2 0V4.414L4.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd" transform="rotate(90 8 8)"/>
+              </svg>
+            </button>
+
+            <!-- Submenu -->
+            <div class="nav-submenu" [class.open]="isExpanded(group.label)">
+              @for (child of group.children; track child.label) {
+                @if (hasPermission(child.permission)) {
+                  <div class="nav-item">
+                    <a
+                      [routerLink]="child.route"
+                      routerLinkActive="active"
+                      class="nav-link group"
+                      (click)="close()"
+                    >
+                      <span class="nav-icon-container submenu-icon">
+                        <span class="nav-icon text-base">{{ child.icon }}</span>
+                      </span>
+                      <span class="nav-text">{{ child.label }}</span>
+                      
+                      <!-- Active Indicator -->
+                      <span class="nav-active-indicator"></span>
+                    </a>
+                  </div>
+                }
+              }
+            </div>
+          }
+        </div>
+      }
+    }
+  </nav>
+
+  <!-- Footer -->
+  <div class="sidebar-footer border-t border-dark-200/50 bg-gradient-to-b from-transparent to-dark-50/50">
+    <div class="user-card group hover:shadow-md transition-all cursor-pointer">
+      <!-- Avatar with Gradient -->
+      <div class="relative flex-shrink-0">
+        <div class="absolute -inset-0.5 bg-gradient-to-r from-primary-600 to-accent-600 rounded-full opacity-75 group-hover:opacity-100 blur-sm transition-opacity"></div>
+        <div class="user-avatar relative bg-gradient-to-br from-primary-600 to-accent-600">
+          {{ getUserInitials() }}
+        </div>
+      </div>
+      
+      <!-- User Info -->
+      <div class="user-info">
+        @if (currentUser) {
+          <div class="user-name">{{ currentUser.username }}</div>
+          <div class="user-role flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 bg-success-500 rounded-full animate-pulse"></span>
+            {{ isPlatformAdmin ? 'Platform Admin' : 'User' }}
+          </div>
+        }
+      </div>
+      
+      <!-- Settings Icon -->
+      <button class="ml-auto opacity-0 group-hover:opacity-100 p-1.5 hover:bg-dark-100 rounded-lg transition-all" type="button">
+        <svg class="w-4 h-4 text-dark-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- Enhanced Sidebar Styles -->
+<style>
+  .nav-icon-container {
+    @apply w-9 h-9 rounded-lg bg-dark-100 flex items-center justify-center transition-all duration-200;
+  }
+  
+  .nav-link:hover .nav-icon-container,
+  .nav-link.active .nav-icon-container {
+    @apply bg-gradient-to-br from-primary-600 to-accent-600 shadow-glow;
+  }
+  
+  .nav-link:hover .nav-icon-container .nav-icon,
+  .nav-link.active .nav-icon-container .nav-icon {
+    @apply scale-110;
+  }
+  
+  .submenu-icon {
+    @apply w-8 h-8 text-xs;
+  }
+  
+  .nav-active-indicator {
+    @apply absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-primary-600 to-accent-600 rounded-r-full scale-y-0 transition-transform duration-200;
+  }
+  
+  .nav-link.active .nav-active-indicator {
+    @apply scale-y-100;
+  }
+  
+  .nav-link {
+    @apply relative flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-dark-700 transition-all duration-200;
+  }
+  
+  .nav-link:hover {
+    @apply bg-dark-50 text-dark-900;
+  }
+  
+  .nav-link.active {
+    @apply bg-gradient-to-r from-primary-50 to-accent-50 text-primary-700 shadow-soft;
+  }
+  
+  .nav-link.active .nav-icon-container .nav-icon {
+    @apply text-white;
+  }
+  
+  .nav-submenu {
+    @apply pl-12 space-y-1 overflow-hidden transition-all duration-300;
+    max-height: 0;
+  }
+  
+  .nav-submenu.open {
+    @apply mt-2;
+    max-height: 500px;
+  }
+  
+  .nav-arrow {
+    @apply ml-auto text-dark-400 transition-transform duration-200;
+  }
+  
+  .nav-link.expanded .nav-arrow {
+    @apply rotate-90 text-primary-600;
+  }
+</style>

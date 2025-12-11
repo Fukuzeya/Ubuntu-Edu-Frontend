@@ -1,0 +1,258 @@
+ubuntu-edu-frontend/
+├── src/
+│   ├── app/
+│   │   ├── core/                          # Core singleton services
+│   │   │   ├── services/
+│   │   │   │   ├── auth.service.ts
+│   │   │   │   ├── api.service.ts
+│   │   │   │   ├── storage.service.ts
+│   │   │   │   ├── notification.service.ts
+│   │   │   │   ├── permission.service.ts
+│   │   │   │   └── theme.service.ts
+│   │   │   ├── guards/
+│   │   │   │   ├── auth.guard.ts
+│   │   │   │   └── permission.guard.ts
+│   │   │   ├── interceptors/
+│   │   │   │   ├── auth.interceptor.ts
+│   │   │   │   ├── error.interceptor.ts
+│   │   │   │   └── loading.interceptor.ts
+│   │   │   ├── models/
+│   │   │   │   ├── user.model.ts
+│   │   │   │   ├── auth.model.ts
+│   │   │   │   ├── api-response.model.ts
+│   │   │   │   └── pagination.model.ts
+│   │   │   └── constants/
+│   │   │       ├── api-endpoints.ts
+│   │   │       ├── app-config.ts
+│   │   │       └── permissions.ts
+│   │   │
+│   │   ├── shared/                        # Shared components & utilities
+│   │   │   ├── components/
+│   │   │   │   ├── ui/                    # Pure UI components
+│   │   │   │   │   ├── button/
+│   │   │   │   │   │   ├── button.component.ts
+│   │   │   │   │   │   └── button.component.html
+│   │   │   │   │   ├── card/
+│   │   │   │   │   │   ├── card.component.ts
+│   │   │   │   │   │   └── card.component.html
+│   │   │   │   │   ├── input/
+│   │   │   │   │   │   ├── input.component.ts
+│   │   │   │   │   │   └── input.component.html
+│   │   │   │   │   ├── select/
+│   │   │   │   │   │   ├── select.component.ts
+│   │   │   │   │   │   └── select.component.html
+│   │   │   │   │   ├── modal/
+│   │   │   │   │   │   ├── modal.component.ts
+│   │   │   │   │   │   └── modal.component.html
+│   │   │   │   │   ├── table/
+│   │   │   │   │   │   ├── table.component.ts
+│   │   │   │   │   │   └── table.component.html
+│   │   │   │   │   ├── badge/
+│   │   │   │   │   │   ├── badge.component.ts
+│   │   │   │   │   │   └── badge.component.html
+│   │   │   │   │   ├── loader/
+│   │   │   │   │   │   ├── loader.component.ts
+│   │   │   │   │   │   └── loader.component.html
+│   │   │   │   │   ├── toast/
+│   │   │   │   │   │   ├── toast.component.ts
+│   │   │   │   │   │   └── toast.component.html
+│   │   │   │   │   └── empty-state/
+│   │   │   │   │       ├── empty-state.component.ts
+│   │   │   │   │       └── empty-state.component.html
+│   │   │   │   │
+│   │   │   │   ├── layout/                # Layout components
+│   │   │   │   │   ├── header/
+│   │   │   │   │   │   ├── header.component.ts
+│   │   │   │   │   │   └── header.component.html
+│   │   │   │   │   ├── sidebar/
+│   │   │   │   │   │   ├── sidebar.component.ts
+│   │   │   │   │   │   └── sidebar.component.html
+│   │   │   │   │   ├── mobile-nav/
+│   │   │   │   │   │   ├── mobile-nav.component.ts
+│   │   │   │   │   │   └── mobile-nav.component.html
+│   │   │   │   │   ├── page-header/
+│   │   │   │   │   │   ├── page-header.component.ts
+│   │   │   │   │   │   └── page-header.component.html
+│   │   │   │   │   └── breadcrumb/
+│   │   │   │   │       ├── breadcrumb.component.ts
+│   │   │   │   │       └── breadcrumb.component.html
+│   │   │   │   │
+│   │   │   │   └── common/                # Common feature components
+│   │   │   │       ├── search-bar/
+│   │   │   │       │   ├── search-bar.component.ts
+│   │   │   │       │   └── search-bar.component.html
+│   │   │   │       ├── filter-panel/
+│   │   │   │       │   ├── filter-panel.component.ts
+│   │   │   │       │   └── filter-panel.component.html
+│   │   │   │       └── pagination/
+│   │   │   │           ├── pagination.component.ts
+│   │   │   │           └── pagination.component.html
+│   │   │   │
+│   │   │   ├── directives/
+│   │   │   │   ├── has-permission.directive.ts
+│   │   │   │   ├── loading.directive.ts
+│   │   │   │   └── click-outside.directive.ts
+│   │   │   │
+│   │   │   ├── pipes/
+│   │   │   │   ├── date-format.pipe.ts
+│   │   │   │   ├── currency-format.pipe.ts
+│   │   │   │   └── truncate.pipe.ts
+│   │   │   │
+│   │   │   └── utils/
+│   │   │       ├── validators.ts
+│   │   │       ├── formatters.ts
+│   │   │       └── helpers.ts
+│   │   │
+│   │   ├── features/                      # Feature modules
+│   │   │   ├── auth/
+│   │   │   │   ├── models/
+│   │   │   │   │   ├── login.model.ts
+│   │   │   │   │   └── token.model.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   └── auth-api.service.ts
+│   │   │   │   ├── components/
+│   │   │   │   │   ├── login/
+│   │   │   │   │   │   ├── login.component.ts
+│   │   │   │   │   │   └── login.component.html
+│   │   │   │   │   ├── forgot-password/
+│   │   │   │   │   │   ├── forgot-password.component.ts
+│   │   │   │   │   │   └── forgot-password.component.html
+│   │   │   │   │   └── reset-password/
+│   │   │   │   │       ├── reset-password.component.ts
+│   │   │   │   │       └── reset-password.component.html
+│   │   │   │   └── auth.routes.ts
+│   │   │   │
+│   │   │   ├── dashboard/
+│   │   │   │   ├── models/
+│   │   │   │   │   └── dashboard-stats.model.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   └── dashboard.service.ts
+│   │   │   │   ├── components/
+│   │   │   │   │   ├── dashboard-home/
+│   │   │   │   │   │   ├── dashboard-home.component.ts
+│   │   │   │   │   │   └── dashboard-home.component.html
+│   │   │   │   │   ├── stats-card/
+│   │   │   │   │   │   ├── stats-card.component.ts
+│   │   │   │   │   │   └── stats-card.component.html
+│   │   │   │   │   └── quick-actions/
+│   │   │   │   │       ├── quick-actions.component.ts
+│   │   │   │   │       └── quick-actions.component.html
+│   │   │   │   └── dashboard.routes.ts
+│   │   │   │
+│   │   │   ├── platform/                  # Platform admin features
+│   │   │   │   ├── tenants/
+│   │   │   │   │   ├── models/
+│   │   │   │   │   │   └── tenant.model.ts
+│   │   │   │   │   ├── services/
+│   │   │   │   │   │   └── tenant.service.ts
+│   │   │   │   │   ├── components/
+│   │   │   │   │   │   ├── tenant-list/
+│   │   │   │   │   │   │   ├── tenant-list.component.ts
+│   │   │   │   │   │   │   └── tenant-list.component.html
+│   │   │   │   │   │   ├── tenant-detail/
+│   │   │   │   │   │   │   ├── tenant-detail.component.ts
+│   │   │   │   │   │   │   └── tenant-detail.component.html
+│   │   │   │   │   │   └── tenant-form/
+│   │   │   │   │   │       ├── tenant-form.component.ts
+│   │   │   │   │   │       └── tenant-form.component.html
+│   │   │   │   │   └── tenants.routes.ts
+│   │   │   │   │
+│   │   │   │   ├── subscriptions/
+│   │   │   │   │   ├── models/
+│   │   │   │   │   ├── services/
+│   │   │   │   │   ├── components/
+│   │   │   │   │   └── subscriptions.routes.ts
+│   │   │   │   │
+│   │   │   │   └── modules/
+│   │   │   │       ├── models/
+│   │   │   │       ├── services/
+│   │   │   │       ├── components/
+│   │   │   │       └── modules.routes.ts
+│   │   │   │
+│   │   │   ├── security/                  # Security & RBAC
+│   │   │   │   ├── users/
+│   │   │   │   │   ├── models/
+│   │   │   │   │   ├── services/
+│   │   │   │   │   ├── components/
+│   │   │   │   │   └── users.routes.ts
+│   │   │   │   │
+│   │   │   │   ├── roles/
+│   │   │   │   │   ├── models/
+│   │   │   │   │   ├── services/
+│   │   │   │   │   ├── components/
+│   │   │   │   │   └── roles.routes.ts
+│   │   │   │   │
+│   │   │   │   └── permissions/
+│   │   │   │       ├── models/
+│   │   │   │       ├── services/
+│   │   │   │       ├── components/
+│   │   │   │       └── permissions.routes.ts
+│   │   │   │
+│   │   │   └── settings/
+│   │   │       ├── models/
+│   │   │       ├── services/
+│   │   │       ├── components/
+│   │   │       └── settings.routes.ts
+│   │   │
+│   │   ├── layouts/                       # Main layout containers
+│   │   │   ├── auth-layout/
+│   │   │   │   ├── auth-layout.component.ts
+│   │   │   │   └── auth-layout.component.html
+│   │   │   ├── main-layout/
+│   │   │   │   ├── main-layout.component.ts
+│   │   │   │   └── main-layout.component.html
+│   │   │   └── admin-layout/
+│   │   │       ├── admin-layout.component.ts
+│   │   │       └── admin-layout.component.html
+│   │   │
+│   │   ├── app.component.ts
+│   │   ├── app.component.html
+│   │   ├── app.config.ts
+│   │   └── app.routes.ts
+│   │
+│   ├── assets/
+│   │   ├── icons/
+│   │   │   └── logo.svg
+│   │   ├── images/
+│   │   │   ├── empty-states/
+│   │   │   └── illustrations/
+│   │   └── fonts/
+│   │
+│   ├── styles/
+│   │   ├── abstracts/
+│   │   │   ├── _variables.scss
+│   │   │   ├── _mixins.scss
+│   │   │   └── _functions.scss
+│   │   ├── base/
+│   │   │   ├── _reset.scss
+│   │   │   ├── _typography.scss
+│   │   │   └── _utilities.scss
+│   │   ├── components/
+│   │   │   ├── _buttons.scss
+│   │   │   ├── _forms.scss
+│   │   │   ├── _cards.scss
+│   │   │   └── _tables.scss
+│   │   ├── layout/
+│   │   │   ├── _header.scss
+│   │   │   ├── _sidebar.scss
+│   │   │   └── _mobile-nav.scss
+│   │   └── styles.scss
+│   │
+│   ├── environments/
+│   │   ├── environment.ts
+│   │   └── environment.prod.ts
+│   │
+│   ├── index.html
+│   └── main.ts
+│
+├── public/
+│   └── favicon.ico
+│
+├── .editorconfig
+├── .gitignore
+├── angular.json
+├── package.json
+├── tailwind.config.js
+├── tsconfig.json
+├── tsconfig.app.json
+└── README.md

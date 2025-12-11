@@ -1,0 +1,290 @@
+// =============================================================================
+// Table Component Styles
+// =============================================================================
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: $radius-lg;
+  border: 1px solid rgb(var(--color-neutral-200));
+  background-color: white;
+  
+  @include custom-scrollbar;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+  
+  thead {
+    background-color: rgb(var(--color-neutral-50));
+    
+    th {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-weight: $font-semibold;
+      color: rgb(var(--color-neutral-700));
+      border-bottom: 2px solid rgb(var(--color-neutral-200));
+      white-space: nowrap;
+      
+      &:first-child {
+        border-top-left-radius: $radius-lg;
+      }
+      
+      &:last-child {
+        border-top-right-radius: $radius-lg;
+      }
+    }
+  }
+  
+  tbody {
+    tr {
+      @include transition(background-color);
+      
+      border-bottom: 1px solid rgb(var(--color-neutral-200));
+      
+      &:hover {
+        background-color: rgb(var(--color-neutral-50));
+      }
+      
+      &:last-child {
+        border-bottom: none;
+      }
+      
+      &.selected {
+        background-color: rgba(var(--color-primary), 0.05);
+      }
+    }
+    
+    td {
+      padding: 0.875rem 1rem;
+      color: rgb(var(--color-neutral-900));
+      vertical-align: middle;
+    }
+  }
+  
+  tfoot {
+    background-color: rgb(var(--color-neutral-50));
+    
+    td {
+      padding: 0.75rem 1rem;
+      font-weight: $font-medium;
+      border-top: 2px solid rgb(var(--color-neutral-200));
+    }
+  }
+  
+  // Striped Table
+  &.table-striped {
+    tbody tr:nth-child(even) {
+      background-color: rgb(var(--color-neutral-50));
+      
+      &:hover {
+        background-color: rgb(var(--color-neutral-100));
+      }
+    }
+  }
+  
+  // Bordered Table
+  &.table-bordered {
+    thead th,
+    tbody td {
+      border-right: 1px solid rgb(var(--color-neutral-200));
+      
+      &:last-child {
+        border-right: none;
+      }
+    }
+  }
+  
+  // Compact Table
+  &.table-compact {
+    thead th,
+    tbody td {
+      padding: 0.5rem 0.75rem;
+    }
+  }
+  
+  // Sortable Headers
+  th.sortable {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    padding-right: 2rem;
+    
+    &:hover {
+      background-color: rgb(var(--color-neutral-100));
+    }
+    
+    &::after {
+      content: '↕';
+      position: absolute;
+      right: 0.75rem;
+      color: rgb(var(--color-neutral-400));
+      font-size: 0.75rem;
+    }
+    
+    &.sort-asc::after {
+      content: '↑';
+      color: rgb(var(--color-primary));
+    }
+    
+    &.sort-desc::after {
+      content: '↓';
+      color: rgb(var(--color-primary));
+    }
+  }
+  
+  // Align Columns
+  .text-left {
+    text-align: left;
+  }
+  
+  .text-center {
+    text-align: center;
+  }
+  
+  .text-right {
+    text-align: right;
+  }
+  
+  // Action Column
+  .actions-cell {
+    white-space: nowrap;
+    text-align: right;
+    
+    .btn {
+      margin-left: 0.5rem;
+    }
+  }
+}
+
+// Table Empty State
+.table-empty {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: rgb(var(--color-neutral-500));
+  
+  .empty-icon {
+    font-size: 3rem;
+    color: rgb(var(--color-neutral-300));
+    margin-bottom: 1rem;
+  }
+  
+  .empty-text {
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+  }
+}
+
+// Table Loading
+.table-loading {
+  position: relative;
+  min-height: 200px;
+  
+  &::after {
+    @include absolute-fill;
+    @include flex-center;
+    
+    content: '';
+    background-color: rgba(255, 255, 255, 0.8);
+    z-index: 1;
+  }
+}
+
+// Responsive Table (Mobile)
+@media (max-width: #{ $breakpoint-md - 1 }) {
+  .table-responsive {
+    .table {
+      thead {
+        display: none;
+      }
+      
+      tbody tr {
+        display: block;
+        margin-bottom: 1rem;
+        border: 1px solid rgb(var(--color-neutral-200));
+        border-radius: $radius-md;
+        
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+      
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid rgb(var(--color-neutral-100));
+        
+        &:last-child {
+          border-bottom: none;
+        }
+        
+        &::before {
+          content: attr(data-label);
+          font-weight: $font-semibold;
+          color: rgb(var(--color-neutral-700));
+          margin-right: 1rem;
+        }
+        
+        &.actions-cell {
+          justify-content: flex-end;
+          
+          &::before {
+            content: '';
+          }
+        }
+      }
+    }
+  }
+}
+
+// Checkbox Column
+.checkbox-cell {
+  width: 40px;
+  text-align: center;
+  
+  input[type="checkbox"] {
+    cursor: pointer;
+  }
+}
+
+// Badge in Table
+.table .badge {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: $font-semibold;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: $radius-full;
+  
+  &.badge-success {
+    background-color: rgba(var(--color-success), 0.1);
+    color: rgb(var(--color-success));
+  }
+  
+  &.badge-warning {
+    background-color: rgba(var(--color-warning), 0.1);
+    color: rgb(var(--color-warning));
+  }
+  
+  &.badge-error {
+    background-color: rgba(var(--color-error), 0.1);
+    color: rgb(var(--color-error));
+  }
+  
+  &.badge-primary {
+    background-color: rgba(var(--color-primary), 0.1);
+    color: rgb(var(--color-primary));
+  }
+  
+  &.badge-neutral {
+    background-color: rgba(var(--color-neutral-500), 0.1);
+    color: rgb(var(--color-neutral-700));
+  }
+}

@@ -1,0 +1,240 @@
+// =============================================================================
+// Card Component Styles
+// =============================================================================
+
+.card {
+  @include card;
+  @include transition(box-shadow, transform);
+  
+  background-color: white;
+  border-radius: $radius-lg;
+  border: 1px solid rgb(var(--color-neutral-200));
+  overflow: hidden;
+  
+  &.card-hoverable {
+    cursor: pointer;
+    
+    &:hover {
+      box-shadow: $shadow-md;
+      transform: translateY(-2px);
+    }
+  }
+  
+  &.card-bordered {
+    border: 2px solid rgb(var(--color-neutral-200));
+  }
+  
+  &.card-flat {
+    box-shadow: none;
+    border: 1px solid rgb(var(--color-neutral-200));
+  }
+}
+
+// Card Header
+.card-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgb(var(--color-neutral-200));
+  background-color: rgb(var(--color-neutral-50));
+  
+  .card-title {
+    font-size: 1.125rem;
+    font-weight: $font-semibold;
+    color: rgb(var(--color-neutral-900));
+    margin: 0;
+  }
+  
+  .card-subtitle {
+    font-size: 0.875rem;
+    color: rgb(var(--color-neutral-600));
+    margin-top: 0.25rem;
+  }
+  
+  &.card-header-primary {
+    background-color: rgb(var(--color-primary));
+    border-bottom-color: rgb(var(--color-primary-hover));
+    
+    .card-title {
+      color: white;
+    }
+    
+    .card-subtitle {
+      color: rgba(255, 255, 255, 0.8);
+    }
+  }
+}
+
+// Card Body
+.card-body {
+  padding: 1.5rem;
+  
+  &.card-body-sm {
+    padding: 1rem;
+  }
+  
+  &.card-body-lg {
+    padding: 2rem;
+  }
+}
+
+// Card Footer
+.card-footer {
+  padding: 1rem 1.5rem;
+  background-color: rgb(var(--color-neutral-50));
+  border-top: 1px solid rgb(var(--color-neutral-200));
+  
+  &.card-footer-actions {
+    @include flex-end;
+    gap: 0.75rem;
+  }
+}
+
+// Card Image
+.card-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  
+  &.card-image-top {
+    border-top-left-radius: $radius-lg;
+    border-top-right-radius: $radius-lg;
+  }
+  
+  &.card-image-bottom {
+    border-bottom-left-radius: $radius-lg;
+    border-bottom-right-radius: $radius-lg;
+  }
+}
+
+// Stats Card
+.card-stats {
+  @include card;
+  @include transition(transform, box-shadow);
+  
+  padding: 1.5rem;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+  
+  .stats-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: $radius-lg;
+    @include flex-center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    
+    &.stats-icon-primary {
+      background-color: rgba(var(--color-primary), 0.1);
+      color: rgb(var(--color-primary));
+    }
+    
+    &.stats-icon-success {
+      background-color: rgba(var(--color-success), 0.1);
+      color: rgb(var(--color-success));
+    }
+    
+    &.stats-icon-warning {
+      background-color: rgba(var(--color-warning), 0.1);
+      color: rgb(var(--color-warning));
+    }
+    
+    &.stats-icon-error {
+      background-color: rgba(var(--color-error), 0.1);
+      color: rgb(var(--color-error));
+    }
+  }
+  
+  .stats-value {
+    font-size: 2rem;
+    font-weight: $font-bold;
+    color: rgb(var(--color-neutral-900));
+    line-height: 1;
+  }
+  
+  .stats-label {
+    font-size: 0.875rem;
+    color: rgb(var(--color-neutral-600));
+    margin-top: 0.5rem;
+  }
+  
+  .stats-change {
+    @include flex-start;
+    gap: 0.25rem;
+    margin-top: 0.75rem;
+    font-size: 0.813rem;
+    font-weight: $font-medium;
+    
+    &.stats-change-positive {
+      color: rgb(var(--color-success));
+    }
+    
+    &.stats-change-negative {
+      color: rgb(var(--color-error));
+    }
+  }
+}
+
+// Card Grid
+.card-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  
+  @include sm {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include lg {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  @include xl {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  &.card-grid-2 {
+    @include md {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  &.card-grid-3 {
+    @include lg {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+// Compact Card
+.card-compact {
+  padding: 1rem;
+  
+  .card-header {
+    padding: 0 0 0.75rem 0;
+    background-color: transparent;
+  }
+  
+  .card-body {
+    padding: 0;
+  }
+  
+  .card-footer {
+    padding: 0.75rem 0 0 0;
+    background-color: transparent;
+  }
+}
+
+// Card Badge
+.card-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: $font-semibold;
+  border-radius: $radius-full;
+  background-color: rgb(var(--color-primary));
+  color: white;
+}

@@ -1,0 +1,31 @@
+<nav class="mobile-nav">
+  <!-- Glow Effect -->
+  <div class="mobile-nav-glow"></div>
+  
+  <div class="mobile-nav-container">
+    @for (item of navItems; track item.route) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        class="mobile-nav-item group"
+      >
+        <!-- Icon Container with Gradient Background -->
+        <div class="nav-icon-wrapper">
+          <div class="nav-icon-bg"></div>
+          <span class="nav-icon">{{ item.icon }}</span>
+        </div>
+        
+        <!-- Label -->
+        <span class="nav-label">{{ item.label }}</span>
+        
+        <!-- Badge -->
+        @if (item.badge) {
+          <span class="nav-badge">{{ item.badge }}</span>
+        }
+        
+        <!-- Active Indicator -->
+        <span class="nav-active-indicator"></span>
+      </a>
+    }
+  </div>
+</nav>

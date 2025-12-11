@@ -1,0 +1,44 @@
+<div class="form-group">
+  @if (label) {
+    <label [class.required]="required" class="form-label">
+      {{ label }}
+    </label>
+  }
+
+  <div [class]="wrapperClasses">
+    @if (iconLeft) {
+      <span class="icon-left">
+        <i [class]="iconLeft"></i>
+      </span>
+    }
+
+    <input
+      [type]="type"
+      [class]="inputClasses"
+      [placeholder]="placeholder"
+      [disabled]="disabled"
+      [readonly]="readonly"
+      [value]="value"
+      (input)="onInputChange($event)"
+      (blur)="onBlur()"
+    />
+
+    @if (iconRight) {
+      <span class="icon-right">
+        <i [class]="iconRight"></i>
+      </span>
+    }
+  </div>
+
+  @if (error) {
+    <span class="form-error">{{ error }}</span>
+  }
+
+  @if (success && !error) {
+    <span class="form-success">{{ success }}</span>
+  }
+
+  @if (help && !error && !success) {
+    <span class="form-help">{{ help }}</span>
+  }
+</div>

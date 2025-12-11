@@ -1,0 +1,201 @@
+// =============================================================================
+// Header Layout Styles - Modern Professional Design with Mobile Fix
+// =============================================================================
+
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  z-index: 1030; // Below sidebar (1050) but above content
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  
+  @include lg {
+    left: var(--sidebar-width);
+    z-index: $z-index-sticky; // Normal z-index on desktop
+  }
+  
+  .header-container {
+    @include flex-between;
+    height: 100%;
+    padding: 0 1rem;
+    
+    @include lg {
+      padding: 0 2rem;
+    }
+  }
+  
+  .header-left {
+    @include flex-start;
+    gap: 1rem;
+    flex: 1;
+    
+    @include md {
+      gap: 1.5rem;
+    }
+  }
+  
+  .header-right {
+    @include flex-end;
+    gap: 0.5rem;
+  }
+}
+
+// Mobile Menu Button - Enhanced
+.mobile-menu-button {
+  @include button-reset;
+  @include flex-center;
+  
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  color: rgb(var(--color-dark-600));
+  @include transition(background-color, color, transform);
+  position: relative;
+  
+  &:hover {
+    background-color: rgba(99, 102, 241, 0.1);
+    color: rgb(99, 102, 241);
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+  
+  // Add subtle pulse when menu is important
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 0.875rem;
+    border: 2px solid rgb(99, 102, 241);
+    opacity: 0;
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @include lg {
+    display: none;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.1;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+// Search Bar in Header
+.header-search {
+  width: 100%;
+  max-width: 500px;
+  display: none;
+  
+  @include md {
+    display: block;
+  }
+}
+
+// Header Actions
+.header-actions {
+  @include flex-end;
+  gap: 0.5rem;
+}
+
+// Icon Button in Header - Enhanced
+.header-icon-btn {
+  @include button-reset;
+  @include flex-center;
+  @include transition(background-color, color, transform);
+  
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  color: rgb(var(--color-dark-600));
+  
+  &:hover {
+    background-color: rgba(99, 102, 241, 0.1);
+    color: rgb(99, 102, 241);
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+// User Menu - Enhanced
+.user-menu {
+  position: relative;
+  
+  .user-menu-button {
+    @include button-reset;
+    @include flex-center;
+    @include transition(background-color, transform);
+    
+    gap: 0.75rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.75rem;
+    
+    &:hover {
+      background-color: rgba(99, 102, 241, 0.05);
+    }
+    
+    &:active {
+      transform: scale(0.98);
+    }
+    
+    .user-avatar {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgb(99, 102, 241) 0%, rgb(168, 85, 247) 100%);
+      color: white;
+      @include flex-center;
+      font-weight: $font-bold;
+      font-size: 0.875rem;
+      box-shadow: 0 0 16px rgba(99, 102, 241, 0.3);
+    }
+    
+    .user-info {
+      display: none;
+      
+      @include lg {
+        display: block;
+      }
+    }
+    
+    .user-name {
+      font-size: 0.875rem;
+      font-weight: $font-semibold;
+      color: rgb(var(--color-dark-900));
+      line-height: 1.2;
+    }
+    
+    .chevron {
+      color: rgb(var(--color-dark-500));
+      display: none;
+      @include transition(transform);
+      
+      @include lg {
+        display: block;
+      }
+    }
+    
+    &:hover .chevron {
+      transform: translateY(2px);
+    }
+  }
+}

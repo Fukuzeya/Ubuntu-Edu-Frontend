@@ -1,0 +1,331 @@
+<div class="animate-fade-in">
+  <!-- Page Header -->
+  <div class="relative">
+    <div class="absolute inset-0 bg-gradient-to-r from-primary-600/10 via-accent-600/10 to-primary-600/10 blur-3xl"></div>
+    <div class="relative bg-white/80 backdrop-blur-xl border-b border-dark-200/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex items-center justify-between flex-wrap gap-4">
+          <div>
+            <h1 class="text-3xl font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent mb-2">
+              Tenant Management
+            </h1>
+            <p class="text-dark-600">Manage school tenants, subscriptions, and analytics</p>
+          </div>
+          
+          <div class="flex items-center gap-3">
+            <button class="inline-flex items-center gap-2 px-4 py-2.5 bg-white border-2 border-dark-200 text-dark-700 font-medium rounded-xl hover:border-primary-400 hover:shadow-md transition-all duration-200">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              Export
+            </button>
+            
+            <button 
+              (click)="createTenant()"
+              class="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary-600 to-accent-600 text-white font-semibold rounded-xl shadow-glow hover:shadow-glow-accent transform hover:-translate-y-0.5 transition-all duration-200"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+              </svg>
+              Add Tenant
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <!-- Stats Overview -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="group relative">
+        <div class="absolute -inset-0.5 bg-gradient-to-r from-primary-600 to-accent-600 rounded-2xl opacity-20 group-hover:opacity-30 blur transition-opacity"></div>
+        <div class="relative bg-white/80 backdrop-blur-sm rounded-2xl p-5 border border-dark-200/50">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-white text-lg">
+              🏫
+            </div>
+            <span class="text-2xl font-bold text-dark-900">{{ total() }}</span>
+          </div>
+          <p class="text-sm text-dark-600 font-medium">Total Tenants</p>
+        </div>
+      </div>
+
+      <div class="group relative">
+        <div class="absolute -inset-0.5 bg-gradient-to-r from-success-500 to-primary-500 rounded-2xl opacity-20 group-hover:opacity-30 blur transition-opacity"></div>
+        <div class="relative bg-white/80 backdrop-blur-sm rounded-2xl p-5 border border-dark-200/50">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-success-500 to-primary-500 flex items-center justify-center text-white text-lg">
+              ✓
+            </div>
+            <span class="text-2xl font-bold text-dark-900">{{ getStatusCount('active') }}</span>
+          </div>
+          <p class="text-sm text-dark-600 font-medium">Active</p>
+        </div>
+      </div>
+
+      <div class="group relative">
+        <div class="absolute -inset-0.5 bg-gradient-to-r from-warning-500 to-error-500 rounded-2xl opacity-20 group-hover:opacity-30 blur transition-opacity"></div>
+        <div class="relative bg-white/80 backdrop-blur-sm rounded-2xl p-5 border border-dark-200/50">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-warning-500 to-error-500 flex items-center justify-center text-white text-lg">
+              ⏱
+            </div>
+            <span class="text-2xl font-bold text-dark-900">{{ getStatusCount('trial') }}</span>
+          </div>
+          <p class="text-sm text-dark-600 font-medium">Trial</p>
+        </div>
+      </div>
+
+      <div class="group relative">
+        <div class="absolute -inset-0.5 bg-gradient-to-r from-error-500 to-accent-500 rounded-2xl opacity-20 group-hover:opacity-30 blur transition-opacity"></div>
+        <div class="relative bg-white/80 backdrop-blur-sm rounded-2xl p-5 border border-dark-200/50">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-error-500 to-accent-500 flex items-center justify-center text-white text-lg">
+              ⚠
+            </div>
+            <span class="text-2xl font-bold text-dark-900">{{ getStatusCount('suspended') }}</span>
+          </div>
+          <p class="text-sm text-dark-600 font-medium">Suspended</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters Card -->
+    <div class="relative group">
+      <div class="absolute -inset-0.5 bg-gradient-to-r from-primary-600 to-accent-600 rounded-2xl opacity-10 group-hover:opacity-20 blur transition-opacity"></div>
+      <div class="relative bg-white/80 backdrop-blur-xl rounded-2xl p-6 border border-dark-200/50">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <!-- Search -->
+          <div class="md:col-span-2">
+            <label class="block text-sm font-medium text-dark-700 mb-2">Search</label>
+            <div class="relative group">
+              <input
+                type="search"
+                class="block w-full pl-11 pr-4 py-3 bg-white border-2 border-dark-200 rounded-xl text-dark-900 placeholder-dark-400 focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all duration-200"
+                placeholder="Search by name, code, or email..."
+                [value]="searchTerm()"
+                (input)="onSearch($event)"
+              />
+              <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-dark-400 group-focus-within:text-primary-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Status Filter -->
+          <div>
+            <label class="block text-sm font-medium text-dark-700 mb-2">Status</label>
+            <select 
+              class="block w-full px-4 py-3 bg-white border-2 border-dark-200 rounded-xl text-dark-900 focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all duration-200"
+              [value]="statusFilter()" 
+              (change)="onStatusFilter($event)"
+            >
+              <option value="">All Statuses</option>
+              <option value="active">Active</option>
+              <option value="trial">Trial</option>
+              <option value="suspended">Suspended</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <!-- School Type Filter -->
+          <div>
+            <label class="block text-sm font-medium text-dark-700 mb-2">School Type</label>
+            <select 
+              class="block w-full px-4 py-3 bg-white border-2 border-dark-200 rounded-xl text-dark-900 focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all duration-200"
+              [value]="schoolTypeFilter()" 
+              (change)="onSchoolTypeFilter($event)"
+            >
+              <option value="">All Types</option>
+              <option value="government_primary">Government Primary</option>
+              <option value="government_secondary">Government Secondary</option>
+              <option value="private_primary">Private Primary</option>
+              <option value="private_secondary">Private Secondary</option>
+              <option value="mixed">Mixed</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Results Info -->
+        <div class="mt-4 pt-4 border-t border-dark-200/50 flex items-center justify-between text-sm">
+          <p class="text-dark-600">
+            Showing <span class="font-semibold text-primary-600">{{ tenants().length }}</span> of 
+            <span class="font-semibold text-primary-600">{{ total() }}</span> tenants
+          </p>
+          @if (searchTerm() || statusFilter() || schoolTypeFilter()) {
+            <button 
+              (click)="clearFilters()"
+              class="text-primary-600 hover:text-primary-700 font-medium flex items-center gap-1"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+              Clear filters
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    @if (loading()) {
+      <div class="flex justify-center py-16">
+        <app-loader size="lg" text="Loading tenants..."></app-loader>
+      </div>
+    }
+
+    <!-- Empty State -->
+    @else if (tenants().length === 0) {
+      <div class="relative group">
+        <div class="absolute -inset-0.5 bg-gradient-to-r from-primary-600 to-accent-600 rounded-3xl opacity-10 blur-lg"></div>
+        <div class="relative bg-white/80 backdrop-blur-xl rounded-3xl p-12 border border-dark-200/50 text-center">
+          <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-primary-100 to-accent-100 flex items-center justify-center text-4xl">
+            🏫
+          </div>
+          <h3 class="text-2xl font-bold text-dark-900 mb-2">No tenants found</h3>
+          <p class="text-dark-600 mb-6 max-w-md mx-auto">
+            @if (searchTerm() || statusFilter() || schoolTypeFilter()) {
+              No tenants match your current filters. Try adjusting your search criteria.
+            } @else {
+              Get started by adding your first tenant to the system.
+            }
+          </p>
+          <button
+            (click)="searchTerm() || statusFilter() || schoolTypeFilter() ? clearFilters() : createTenant()"
+            class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-600 to-accent-600 text-white font-semibold rounded-xl shadow-glow hover:shadow-glow-accent transform hover:-translate-y-0.5 transition-all duration-200"
+          >
+            @if (searchTerm() || statusFilter() || schoolTypeFilter()) {
+              Clear Filters
+            } @else {
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+              </svg>
+              Add First Tenant
+            }
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- Tenants Grid -->
+    @else {
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        @for (tenant of tenants(); track tenant.id) {
+          <div class="group relative cursor-pointer" (click)="viewTenant(tenant.id)">
+            <div class="absolute -inset-0.5 bg-gradient-to-r from-primary-600 to-accent-600 rounded-2xl opacity-0 group-hover:opacity-20 blur transition-opacity duration-300"></div>
+            <div class="relative bg-white/80 backdrop-blur-sm rounded-2xl p-6 border border-dark-200/50 hover:shadow-glow transition-all duration-300">
+              <!-- Header -->
+              <div class="flex items-start justify-between mb-4">
+                <div class="flex items-center gap-4">
+                  <div class="relative flex-shrink-0">
+                    <div class="absolute -inset-0.5 bg-gradient-to-r from-primary-600 to-accent-600 rounded-xl blur opacity-60"></div>
+                    <div class="relative w-14 h-14 rounded-xl bg-gradient-to-br from-primary-600 to-accent-600 flex items-center justify-center text-white font-bold text-lg shadow-glow">
+                      {{ tenant.school_code.substring(0, 2) }}
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-bold text-dark-900 group-hover:text-primary-600 transition-colors">
+                      {{ tenant.school_name }}
+                    </h3>
+                    <p class="text-sm text-dark-600 font-mono">{{ tenant.subdomain }}.ubuntu-edu.co.zw</p>
+                  </div>
+                </div>
+                
+                <app-badge [variant]="getStatusVariant(tenant.status)">
+                  {{ tenant.status }}
+                </app-badge>
+              </div>
+
+              <!-- Details Grid -->
+              <div class="grid grid-cols-2 gap-4 mb-4">
+                <div class="bg-dark-50/50 rounded-lg p-3">
+                  <p class="text-xs text-dark-600 mb-1">Type</p>
+                  <p class="text-sm font-semibold text-dark-900 capitalize">
+                    {{ tenant.school_type.replace('_', ' ') }}
+                  </p>
+                </div>
+                
+                <div class="bg-dark-50/50 rounded-lg p-3">
+                  <p class="text-xs text-dark-600 mb-1">Location</p>
+                  <p class="text-sm font-semibold text-dark-900">{{ tenant.city }}, {{ tenant.province }}</p>
+                </div>
+                
+                <div class="bg-dark-50/50 rounded-lg p-3">
+                  <p class="text-xs text-dark-600 mb-1">Students</p>
+                  <p class="text-sm font-semibold text-dark-900">{{ tenant.max_students }} capacity</p>
+                </div>
+                
+                <div class="bg-dark-50/50 rounded-lg p-3">
+                  <p class="text-xs text-dark-600 mb-1">Created</p>
+                  <p class="text-sm font-semibold text-dark-900">{{ formatDate(tenant.created_at) }}</p>
+                </div>
+              </div>
+
+              <!-- Footer -->
+              <div class="flex items-center justify-between pt-4 border-t border-dark-200/50">
+                <div class="flex items-center gap-2 text-xs text-dark-600">
+                  @if (tenant.has_local_server) {
+                    <span class="inline-flex items-center gap-1 px-2 py-1 bg-success-100 text-success-700 rounded-full font-medium">
+                      <span class="w-1.5 h-1.5 bg-success-500 rounded-full"></span>
+                      Local Server
+                    </span>
+                  }
+                  <span class="font-mono">{{ tenant.school_code }}</span>
+                </div>
+                
+                <button
+                  (click)="viewTenant(tenant.id); $event.stopPropagation()"
+                  class="inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700 transition-colors"
+                >
+                  View Details
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Pagination -->
+      <div class="relative group">
+        <div class="absolute -inset-0.5 bg-gradient-to-r from-primary-600 to-accent-600 rounded-2xl opacity-10 blur"></div>
+        <div class="relative bg-white/80 backdrop-blur-xl rounded-2xl p-6 border border-dark-200/50">
+          <div class="flex items-center justify-between flex-wrap gap-4">
+            <p class="text-sm text-dark-600">
+              Page <span class="font-semibold text-primary-600">{{ currentPage() }}</span> of 
+              <span class="font-semibold text-primary-600">{{ totalPages() }}</span>
+            </p>
+            
+            <div class="flex items-center gap-2">
+              <button
+                [disabled]="currentPage() === 1"
+                (click)="previousPage()"
+                class="inline-flex items-center gap-2 px-4 py-2 bg-white border-2 border-dark-200 text-dark-700 font-medium rounded-lg hover:border-primary-400 hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+              >
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+                Previous
+              </button>
+              
+              <button
+                [disabled]="currentPage() === totalPages()"
+                (click)="nextPage()"
+                class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary-600 to-accent-600 text-white font-medium rounded-lg hover:shadow-glow disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+              >
+                Next
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

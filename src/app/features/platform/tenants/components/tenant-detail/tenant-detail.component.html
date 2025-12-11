@@ -1,0 +1,479 @@
+@if (loading()) {
+  <div class="flex justify-center items-center min-h-screen">
+    <app-loader size="lg" text="Loading tenant details..."></app-loader>
+  </div>
+} @else if (tenant(); as tenant) {
+  <div class="animate-fade-in">
+    <!-- Header -->
+    <div class="relative">
+      <div class="absolute inset-0 bg-gradient-to-r from-primary-600/10 via-accent-600/10 to-primary-600/10 blur-3xl"></div>
+      <div class="relative bg-white/80 backdrop-blur-xl border-b border-dark-200/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div class="flex items-center gap-4 mb-6">
+            <button
+              (click)="goBack()"
+              class="inline-flex items-center gap-2 px-3 py-2 bg-white border-2 border-dark-200 text-dark-700 font-medium rounded-lg hover:border-primary-400 transition-all duration-200"
+            >
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+              </svg>
+              Back
+            </button>
+          </div>
+
+          <div class="flex items-start justify-between flex-wrap gap-6">
+            <div class="flex items-start gap-6">
+              <div class="relative flex-shrink-0">
+                <div class="absolute -inset-1 bg-gradient-to-r from-primary-600 to-accent-600 rounded-2xl blur-lg opacity-60"></div>
+                <div class="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-primary-600 to-accent-600 flex items-center justify-center text-white font-bold text-2xl shadow-glow">
+                  {{ tenant.school_code.substring(0, 2) }}
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <h1 class="text-3xl font-bold text-dark-900">{{ tenant.school_name }}</h1>
+                  <app-badge [variant]="getStatusVariant(tenant.status)">
+                    {{ tenant.status }}
+                  </app-badge>
+                </div>
+                <p class="text-dark-600 font-mono mb-2">{{ tenant.subdomain }}.ubuntu-edu.co.zw</p>
+                <p class="text-sm text-dark-500">
+                  {{ tenant.city }}, {{ tenant.province }} • {{ tenant.country }}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button
+                (click)="editTenant()"
+                class="inline-flex items-center gap-2 px-4 py-2.5 bg-white border-2 border-dark-200 text-dark-700 font-medium rounded-xl hover:border-primary-400 hover:shadow-md transition-all duration-200"
+              >
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+                Edit
+              </button>
+
+              <!-- Status Actions -->
+              @if (tenant.status === 'active') {
+                <button
+                  (click)="openStatusModal('suspended')"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 bg-warning-100 text-warning-700 font-medium rounded-xl hover:bg-warning-200 transition-all duration-200"
+                >
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  Suspend
+                </button>
+              } @else if (tenant.status === 'suspended') {
+                <button
+                  (click)="openStatusModal('active')"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 bg-success-100 text-success-700 font-medium rounded-xl hover:bg-success-200 transition-all duration-200"
+                >
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  Reactivate
+                </button>
+              } @else if (tenant.status === 'trial') {
+                <button
+                  (click)="openStatusModal('active')"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 bg-primary-100 text-primary-700 font-medium rounded-xl hover:bg-primary-200 transition-all duration-200"
+                >
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  Convert to Active
+                </button>
+              }
+
+              <button
+                (click)="openDeleteModal()"
+                class="inline-flex items-center gap-2 px-4 py-2.5 bg-error-100 text-error-700 font-medium rounded-xl hover:bg-error-200 transition-all duration-200"
+              >
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <!-- Health Score Card -->
+      @if (healthData(); as health) {
+        <div class="relative group">
+          <div class="absolute -inset-0.5 bg-gradient-to-r from-primary-600 to-accent-600 rounded-2xl opacity-20 group-hover:opacity-30 blur transition-opacity"></div>
+          <div class="relative bg-white/80 backdrop-blur-xl rounded-2xl p-6 border border-dark-200/50">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="text-xl font-bold text-dark-900">Health Score</h2>
+              <div class="text-right">
+                <div class="text-4xl font-bold bg-gradient-to-r from-primary-600 to-accent-600 bg-clip-text text-transparent">
+                  {{ health.health_score }}
+                </div>
+                <p class="text-sm text-dark-600">out of 100</p>
+              </div>
+            </div>
+
+            <!-- Health Bar -->
+            <div class="relative h-3 bg-dark-100 rounded-full overflow-hidden mb-4">
+              <div
+                class="absolute inset-y-0 left-0 rounded-full transition-all duration-500"
+                [class.bg-gradient-to-r]="true"
+                [class.from-success-500]="health.health_score >= 80"
+                [class.to-success-600]="health.health_score >= 80"
+                [class.from-warning-500]="health.health_score >= 60 && health.health_score < 80"
+                [class.to-warning-600]="health.health_score >= 60 && health.health_score < 80"
+                [class.from-error-500]="health.health_score < 60"
+                [class.to-error-600]="health.health_score < 60"
+                [style.width.%]="health.health_score"
+              ></div>
+            </div>
+
+            <!-- Issues -->
+            @if (health.issues && health.issues.length > 0) {
+              <div class="space-y-2">
+                <p class="text-sm font-semibold text-dark-700 mb-3">Issues Detected:</p>
+                @for (issue of health.issues; track issue) {
+                  <div class="flex items-start gap-2 text-sm text-error-700 bg-error-50 rounded-lg p-3">
+                    <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                    </svg>
+                    <span>{{ issue }}</span>
+                  </div>
+                }
+              </div>
+            } @else {
+              <div class="flex items-center gap-2 text-sm text-success-700 bg-success-50 rounded-lg p-3">
+                <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>All systems operational - No issues detected</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Information Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Basic Information -->
+        <div class="relative group">
+          <div class="absolute -inset-0.5 bg-gradient-to-r from-primary-600 to-accent-600 rounded-2xl opacity-10 blur"></div>
+          <div class="relative bg-white/80 backdrop-blur-xl rounded-2xl p-6 border border-dark-200/50">
+            <h2 class="text-xl font-bold text-dark-900 mb-6 flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-white text-sm">
+                📋
+              </div>
+              Basic Information
+            </h2>
+
+            <div class="space-y-4">
+              <div>
+                <p class="text-sm text-dark-600 mb-1">School Code</p>
+                <p class="text-base font-semibold text-dark-900 font-mono">{{ tenant.school_code }}</p>
+              </div>
+
+              <div>
+                <p class="text-sm text-dark-600 mb-1">School Type</p>
+                <p class="text-base font-semibold text-dark-900 capitalize">{{ tenant.school_type.replace('_', ' ') }}</p>
+              </div>
+
+              <div>
+                <p class="text-sm text-dark-600 mb-1">Registration Number</p>
+                <p class="text-base font-semibold text-dark-900">{{ tenant.registration_number || 'N/A' }}</p>
+              </div>
+
+              <div>
+                <p class="text-sm text-dark-600 mb-1">Academic Year Start</p>
+                <p class="text-base font-semibold text-dark-900">Month {{ tenant.academic_year_start_month }}</p>
+              </div>
+
+              <div>
+                <p class="text-sm text-dark-600 mb-1">Default Currency</p>
+                <p class="text-base font-semibold text-dark-900">{{ tenant.default_currency }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="relative group">
+          <div class="absolute -inset-0.5 bg-gradient-to-r from-success-500 to-primary-500 rounded-2xl opacity-10 blur"></div>
+          <div class="relative bg-white/80 backdrop-blur-xl rounded-2xl p-6 border border-dark-200/50">
+            <h2 class="text-xl font-bold text-dark-900 mb-6 flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-success-500 to-primary-500 flex items-center justify-center text-white text-sm">
+                📞
+              </div>
+              Contact Information
+            </h2>
+
+            <div class="space-y-4">
+              <div>
+                <p class="text-sm text-dark-600 mb-1">Email</p>
+                <a href="mailto:{{ tenant.email }}" class="text-base font-semibold text-primary-600 hover:text-primary-700">
+                  {{ tenant.email }}
+                </a>
+              </div>
+
+              <div>
+                <p class="text-sm text-dark-600 mb-1">Phone Number</p>
+                <a href="tel:{{ tenant.phone_number }}" class="text-base font-semibold text-primary-600 hover:text-primary-700">
+                  {{ tenant.phone_number }}
+                </a>
+              </div>
+
+              @if (tenant.whatsapp_number) {
+                <div>
+                  <p class="text-sm text-dark-600 mb-1">WhatsApp</p>
+                  <a href="https://wa.me/{{ tenant.whatsapp_number }}" target="_blank" class="text-base font-semibold text-success-600 hover:text-success-700 flex items-center gap-1">
+                    {{ tenant.whatsapp_number }}
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                  </a>
+                </div>
+              }
+
+              @if (tenant.physical_address) {
+                <div>
+                  <p class="text-sm text-dark-600 mb-1">Physical Address</p>
+                  <p class="text-base font-semibold text-dark-900">{{ tenant.physical_address }}</p>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Capacity & Resources -->
+        <div class="relative group">
+          <div class="absolute -inset-0.5 bg-gradient-to-r from-warning-500 to-error-500 rounded-2xl opacity-10 blur"></div>
+          <div class="relative bg-white/80 backdrop-blur-xl rounded-2xl p-6 border border-dark-200/50">
+            <h2 class="text-xl font-bold text-dark-900 mb-6 flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-warning-500 to-error-500 flex items-center justify-center text-white text-sm">
+                📊
+              </div>
+              Capacity & Resources
+            </h2>
+
+            <div class="space-y-4">
+              <div class="bg-dark-50/50 rounded-lg p-4">
+                <p class="text-sm text-dark-600 mb-2">Student Capacity</p>
+                <div class="flex items-end justify-between">
+                  <p class="text-3xl font-bold text-dark-900">{{ tenant.max_students }}</p>
+                  <span class="text-sm text-dark-600">students</span>
+                </div>
+              </div>
+
+              <div class="bg-dark-50/50 rounded-lg p-4">
+                <p class="text-sm text-dark-600 mb-2">Staff Capacity</p>
+                <div class="flex items-end justify-between">
+                  <p class="text-3xl font-bold text-dark-900">{{ tenant.max_staff }}</p>
+                  <span class="text-sm text-dark-600">staff</span>
+                </div>
+              </div>
+
+              <div class="bg-dark-50/50 rounded-lg p-4">
+                <p class="text-sm text-dark-600 mb-2">Storage Limit</p>
+                <div class="flex items-end justify-between">
+                  <p class="text-3xl font-bold text-dark-900">{{ tenant.storage_limit_gb }}</p>
+                  <span class="text-sm text-dark-600">GB</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Server & Technical -->
+        <div class="relative group">
+          <div class="absolute -inset-0.5 bg-gradient-to-r from-accent-500 to-primary-500 rounded-2xl opacity-10 blur"></div>
+          <div class="relative bg-white/80 backdrop-blur-xl rounded-2xl p-6 border border-dark-200/50">
+            <h2 class="text-xl font-bold text-dark-900 mb-6 flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-accent-500 to-primary-500 flex items-center justify-center text-white text-sm">
+                💻
+              </div>
+              Server & Technical
+            </h2>
+
+            <div class="space-y-4">
+              <div>
+                <p class="text-sm text-dark-600 mb-2">Local Server</p>
+                @if (tenant.has_local_server) {
+                  <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-success-100 text-success-700 rounded-lg font-medium">
+                      <span class="w-2 h-2 bg-success-500 rounded-full animate-pulse"></span>
+                      Enabled
+                    </span>
+                    @if (tenant.local_server_id) {
+                      <span class="text-sm text-dark-600 font-mono">{{ tenant.local_server_id }}</span>
+                    }
+                  </div>
+                } @else {
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-dark-100 text-dark-600 rounded-lg font-medium">
+                    Disabled
+                  </span>
+                }
+              </div>
+
+              @if (tenant.last_sync_at) {
+                <div>
+                  <p class="text-sm text-dark-600 mb-1">Last Sync</p>
+                  <p class="text-base font-semibold text-dark-900">{{ formatDate(tenant.last_sync_at) }}</p>
+                </div>
+              }
+
+              <div>
+                <p class="text-sm text-dark-600 mb-1">Created Date</p>
+                <p class="text-base font-semibold text-dark-900">{{ formatDate(tenant.created_at) }}</p>
+              </div>
+
+              <div>
+                <p class="text-sm text-dark-600 mb-1">Last Updated</p>
+                <p class="text-base font-semibold text-dark-900">{{ formatDate(tenant.updated_at) }}</p>
+              </div>
+
+              <div>
+                <p class="text-sm text-dark-600 mb-1">Created By</p>
+                <p class="text-base font-semibold text-dark-900">{{ tenant.created_by }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subscription Information -->
+      @if (tenant.trial_ends_at || tenant.subscription_ends_at) {
+        <div class="relative group">
+          <div class="absolute -inset-0.5 bg-gradient-to-r from-primary-600 to-accent-600 rounded-2xl opacity-10 blur"></div>
+          <div class="relative bg-white/80 backdrop-blur-xl rounded-2xl p-6 border border-dark-200/50">
+            <h2 class="text-xl font-bold text-dark-900 mb-6 flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-white text-sm">
+                📅
+              </div>
+              Subscription Information
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              @if (tenant.trial_ends_at) {
+                <div class="bg-warning-50 rounded-lg p-4 border border-warning-200">
+                  <p class="text-sm text-warning-700 font-medium mb-1">Trial Period Ends</p>
+                  <p class="text-lg font-bold text-warning-900">{{ formatDate(tenant.trial_ends_at) }}</p>
+                </div>
+              }
+
+              @if (tenant.subscription_ends_at) {
+                <div class="bg-primary-50 rounded-lg p-4 border border-primary-200">
+                  <p class="text-sm text-primary-700 font-medium mb-1">Subscription Ends</p>
+                  <p class="text-lg font-bold text-primary-900">{{ formatDate(tenant.subscription_ends_at) }}</p>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Delete Modal -->
+  <app-modal
+    [isOpen]="showDeleteModal()"
+    title="Delete Tenant"
+    size="md"
+    (closed)="closeDeleteModal()"
+  >
+    <div class="space-y-4">
+      <div class="bg-error-50 border border-error-200 rounded-lg p-4">
+        <div class="flex gap-3">
+          <svg class="w-6 h-6 text-error-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+          </svg>
+          <div>
+            <h3 class="text-sm font-semibold text-error-900 mb-1">Warning: This action cannot be undone</h3>
+            <p class="text-sm text-error-700">
+              Deleting this tenant will archive all associated data. The tenant can be restored within 30 days.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-dark-700 mb-2">
+          Deletion Reason <span class="text-error-500">*</span>
+        </label>
+        <textarea
+          rows="4"
+          class="block w-full px-4 py-3 bg-white border-2 border-dark-200 rounded-xl text-dark-900 placeholder-dark-400 focus:outline-none focus:border-error-500 focus:ring-4 focus:ring-error-500/10 transition-all duration-200"
+          placeholder="Please provide a reason for deletion (minimum 10 characters)..."
+          [value]="deleteReason()"
+          (input)="deleteReason.set($any($event.target).value)"
+        ></textarea>
+        @if (deleteReason().length > 0 && deleteReason().length < 10) {
+          <p class="mt-2 text-sm text-error-600">Minimum 10 characters required</p>
+        }
+      </div>
+    </div>
+
+    <div modal-footer class="flex gap-3">
+      <button
+        (click)="closeDeleteModal()"
+        class="flex-1 px-4 py-2.5 bg-white border-2 border-dark-200 text-dark-700 font-medium rounded-xl hover:border-dark-300 transition-all"
+      >
+        Cancel
+      </button>
+      <button
+        (click)="confirmDelete()"
+        [disabled]="deleteReason().length < 10"
+        class="flex-1 px-4 py-2.5 bg-gradient-to-r from-error-600 to-error-700 text-white font-semibold rounded-xl hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+      >
+        Delete Tenant
+      </button>
+    </div>
+  </app-modal>
+
+  <!-- Status Change Modal -->
+  <app-modal
+    [isOpen]="showStatusModal()"
+    [title]="'Change Status to ' + newStatus()"
+    size="md"
+    (closed)="closeStatusModal()"
+  >
+    <div class="space-y-4">
+      <p class="text-dark-600">
+        Are you sure you want to change the tenant status to <strong class="text-dark-900 capitalize">{{ newStatus() }}</strong>?
+      </p>
+
+      <div>
+        <label class="block text-sm font-medium text-dark-700 mb-2">
+          Reason (Optional)
+        </label>
+        <textarea
+          rows="3"
+          class="block w-full px-4 py-3 bg-white border-2 border-dark-200 rounded-xl text-dark-900 placeholder-dark-400 focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all duration-200"
+          placeholder="Provide a reason for this status change..."
+          [value]="statusReason()"
+          (input)="statusReason.set($any($event.target).value)"
+        ></textarea>
+      </div>
+    </div>
+
+    <div modal-footer class="flex gap-3">
+      <button
+        (click)="closeStatusModal()"
+        class="flex-1 px-4 py-2.5 bg-white border-2 border-dark-200 text-dark-700 font-medium rounded-xl hover:border-dark-300 transition-all"
+      >
+        Cancel
+      </button>
+      <button
+        (click)="confirmStatusChange()"
+        class="flex-1 px-4 py-2.5 bg-gradient-to-r from-primary-600 to-accent-600 text-white font-semibold rounded-xl hover:shadow-glow transition-all"
+      >
+        Confirm Change
+      </button>
+    </div>
+  </app-modal>
+}

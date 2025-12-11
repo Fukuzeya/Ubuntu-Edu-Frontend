@@ -1,0 +1,29 @@
+@if (isOpen) {
+  <div class="modal-backdrop" (click)="onBackdropClick($event)">
+    <div [class]="'modal-container ' + modalSizeClass" (click)="stopPropagation($event)">
+      <!-- Header -->
+      <div class="modal-header">
+        <h3 class="modal-title">{{ title }}</h3>
+        @if (showCloseButton) {
+          <button class="modal-close" (click)="close()" type="button">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M15 5L5 15M5 5l10 10"/>
+            </svg>
+          </button>
+        }
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <ng-content></ng-content>
+      </div>
+
+      <!-- Footer -->
+      @if (showFooter) {
+        <div class="modal-footer">
+          <ng-content select="[modal-footer]"></ng-content>
+        </div>
+      }
+    </div>
+  </div>
+}

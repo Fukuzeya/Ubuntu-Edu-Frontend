@@ -1,0 +1,44 @@
+// =============================================================================
+// SCSS Functions for utility operations
+// =============================================================================
+
+// Convert px to rem
+@function rem($pixels, $base: 16px) {
+  @return ($pixels / $base) * 1rem;
+}
+
+// Convert px to em
+@function em($pixels, $base: 16px) {
+  @return ($pixels / $base) * 1em;
+}
+
+// Calculate percentage
+@function percentage($value, $total) {
+  @return ($value / $total) * 100%;
+}
+
+// Lighten color
+@function lighten-color($color, $amount: 10%) {
+  @return lighten($color, $amount);
+}
+
+// Darken color
+@function darken-color($color, $amount: 10%) {
+  @return darken($color, $amount);
+}
+
+// Get z-index from layer name
+@function z($layer) {
+  $z-indexes: (
+    'dropdown': 1000,
+    'sticky': 1020,
+    'fixed': 1030,
+    'modal-backdrop': 1040,
+    'modal': 1050,
+    'popover': 1060,
+    'tooltip': 1070,
+    'toast': 1080
+  );
+  
+  @return map-get($z-indexes, $layer);
+}
